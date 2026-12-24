@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đỗ Phú Khải — Graphic Designer Portfolio</title>
+  <meta name="description" content="Portfolio thiết kế đồ họa động của Đỗ Phú Khải (ĐP Khải) — Brand Identity, Logo, Packaging Design & Visual Communication." />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
+  <link rel="shortcut icon" href="assets/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Bungee&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Custom sparkle burst container -->
+  <div class="sparkle-layer" id="sparkleLayer" aria-hidden="true"></div>
+
+  <!-- Floating Navigation -->
+  <header class="site-nav" id="siteNav">
+    <a href="#hero" class="nav-brand" aria-label="ĐP Khải Home">
+      <span class="nav-dot"></span>
+      <span>ĐP. KHẢI</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="#about" data-i18n="nav_about">Giới thiệu</a>
+      <a href="#skills" data-i18n="nav_skills">Kỹ năng</a>
+      <a href="#projects" data-i18n="nav_projects">Dự án</a>
+      <a href="#gallery" data-i18n="nav_gallery">Thư viện</a>
+      <a href="#contact" data-i18n="nav_contact">Liên hệ</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">
+        <span class="lang-pill active" data-lang="vi">VI</span>
+        <span class="lang-pill" data-lang="en">EN</span>
+      </button>
+      <button class="motion-toggle" id="motionToggle" type="button" title="Toggle motion" aria-label="Toggle animations">
+        <span class="motion-icon">✦</span>
+      </button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <a href="#about" data-i18n="nav_about">Giới thiệu</a>
+    <a href="#skills" data-i18n="nav_skills">Kỹ năng</a>
+    <a href="#projects" data-i18n="nav_projects">Dự án</a>
+    <a href="#gallery" data-i18n="nav_gallery">Thư viện</a>
+    <a href="#contact" data-i18n="nav_contact">Liên hệ</a>
+  </div>
+
+  <!-- HERO SECTION -->
+  <section id="hero" class="hero graph-bg">
+    <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+
+    <!-- Floating Heritage Badges -->
+    <div class="hero-badge badge-hoian parallax-item" data-depth="0.04" title="Chùa Cầu Hội An">
+      <img src="assets/badge-hoian.png" alt="Chùa Cầu Hội An" />
+      <span class="badge-tooltip">Hội An ✨</span>
+    </div>
+
+    <div class="hero-badge badge-danang parallax-item" data-depth="-0.05" title="Cầu Rồng Đà Nẵng">
+      <img src="assets/badge-danang.png" alt="Cầu Rồng Đà Nẵng" />
+      <span class="badge-tooltip">Đà Nẵng 🔥</span>
+    </div>
+
+    <!-- Floating Doodle Stars -->
+    <svg class="doodle-star star-1" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 L24 15 L38 20 L24 25 L20 38 L16 25 L2 20 L16 15 Z" fill="#C86446"/></svg>
+    <svg class="doodle-star star-2" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 L24 15 L38 20 L24 25 L20 38 L16 25 L2 20 L16 15 Z" fill="#C86446"/></svg>
+    <svg class="doodle-star star-3" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 L24 15 L38 20 L24 25 L20 38 L16 25 L2 20 L16 15 Z" fill="#E09145"/></svg>
+    <svg class="doodle-star star-4" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 L24 15 L38 20 L24 25 L20 38 L16 25 L2 20 L16 15 Z" fill="#3C508B"/></svg>
+
+    <div class="hero-inner container">
+      <div class="hero-title-wrap">
+        <div class="hero-kicker parallax-item" data-depth="0.02">
+          <span class="hand-tag">ĐP. KHẢI</span>
+          <span class="kicker-spark">✦</span>
+          <span class="kicker-loc" data-i18n="hero_loc">Đà Nẵng · Hội An, VN</span>
+        </div>
+
+        <h1 class="portfolio-wordmark" aria-label="PORTFOLIO">
+          <span class="word-row word-outline" data-row="top">
+            <span class="letter" style="--i:0; --r:-3deg">P</span>
+            <span class="letter" style="--i:1; --r:2deg">O</span>
+            <span class="letter" style="--i:2; --r:-2deg">R</span>
+            <span class="letter" style="--i:3; --r:3deg">T</span>
+          </span>
+          <span class="word-row word-solid" data-row="bottom">
+            <span class="letter" style="--i:4; --r:-2deg">F</span>
+            <span class="letter" style="--i:5; --r:2.5deg">O</span>
+            <span class="letter" style="--i:6; --r:-3deg">L</span>
+            <span class="letter" style="--i:7; --r:1.5deg">I</span>
+            <span class="letter" style="--i:8; --r:-2deg">O</span>
+          </span>
+        </h1>
+
+        <div class="hero-role-row">
+          <span class="role-badge">GRAPHIC DESIGNER</span>
+          <span class="hero-year">2023 — 2026</span>
+        </div>
+
+        <p class="hero-sub" data-i18n="hero_sub">
+          Nhận diện thương hiệu, bao bì sáng tạo &amp; bố cục thị giác mang đậm cá tính — thiết kế bởi <strong>Đỗ Phú Khải</strong>.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary magnetic" data-i18n="hero_cta_work">
+            <span>Xem dự án</span>
+            <span class="btn-arrow">↓</span>
+          </a>
+          <a href="#contact" class="btn btn-outline magnetic" data-i18n="hero_cta_contact">
+            <span>Liên hệ ngay</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Interactive Floating Chibi Mascot -->
+      <div class="hero-mascot-wrap parallax-item" data-depth="0.06">
+        <button class="mascot-btn" id="heroMascot" type="button" aria-label="Say hi to Khải chibi">
+          <div class="mascot-ring" aria-hidden="true"></div>
+          <img src="assets/chibi-face.png" alt="Minh họa Chibi Đỗ Phú Khải" class="mascot-img" />
+          <div class="mascot-bubble" id="mascotBubble" role="status">Hi!! 👋</div>
+        </button>
+        <p class="mascot-hint" data-i18n="mascot_hint">✦ Nhấn vào mình đi!</p>
+      </div>
+    </div>
+
+    <a href="#about" class="scroll-cue" aria-label="Scroll down">
+      <span class="scroll-mouse"><span class="scroll-wheel"></span></span>
+      <span data-i18n="scroll_down">Cuộn xuống</span>
+    </a>
+  </section>
+
+  <!-- INFINITE MARQUEE STRIP -->
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee-track">
+      <span>BRAND IDENTITY</span><span class="mq-star">✦</span>
+      <span>PACKAGING DESIGN</span><span class="mq-star">✦</span>
+      <span>LOGO DESIGN</span><span class="mq-star">✦</span>
+      <span>GRAPHIC LAYOUT</span><span class="mq-star">✦</span>
+      <span>VISUAL COMMUNICATION</span><span class="mq-star">✦</span>
+      <span>ODYSEEIA</span><span class="mq-star">✦</span>
+      <span>TỪ TỪ TIẾN</span><span class="mq-star">✦</span>
+      <span>PEAKQUEST</span><span class="mq-star">✦</span>
+      <span>DANA ELITE MUSEUM</span><span class="mq-star">✦</span>
+      <span>3D BLENDER</span><span class="mq-star">✦</span>
+      <span>PAWPAL</span><span class="mq-star">✦</span>
+      <span>BÍNH NGỌ 2026</span><span class="mq-star">✦</span>
+      <span>BRAND IDENTITY</span><span class="mq-star">✦</span>
+      <span>PACKAGING DESIGN</span><span class="mq-star">✦</span>
+      <span>LOGO DESIGN</span><span class="mq-star">✦</span>
+      <span>GRAPHIC LAYOUT</span><span class="mq-star">✦</span>
+      <span>VISUAL COMMUNICATION</span><span class="mq-star">✦</span>
+      <span>ODYSEEIA</span><span class="mq-star">✦</span>
+      <span>TỪ TỪ TIẾN</span><span class="mq-star">✦</span>
+      <span>PEAKQUEST</span><span class="mq-star">✦</span>
+      <span>DANA ELITE MUSEUM</span><span class="mq-star">✦</span>
+      <span>3D BLENDER</span><span class="mq-star">✦</span>
+      <span>PAWPAL</span><span class="mq-star">✦</span>
+      <span>BÍNH NGỌ 2026</span><span class="mq-star">✦</span>
+    </div>
+  </div>
+
+  <!-- ABOUT & SKILLS SECTION -->
+  <section id="about" class="about-section">
+    <div class="about-grid-layout">
+      <!-- Left terracotta software skill column -->
+      <aside id="skills" class="skills-panel reveal-left">
+        <div class="skills-header">
+          <h2 class="skills-title">SOFTWARE<br />SKILL</h2>
+          <div class="dashed-divider" aria-hidden="true">
+            <span class="line-solid"></span>
+            <span class="line-dash"></span>
+            <span class="line-dot"></span>
+          </div>
+        </div>
+
+        <div class="skills-card">
+          <div class="skill-star-deco star-tr" aria-hidden="true">★</div>
+          <div class="skill-star-deco star-bl" aria-hidden="true">★</div>
+
+          <div class="skill-item" data-percent="80">
+            <div class="skill-icon icon-ai">Ai</div>
+            <div class="skill-info">
+              <div class="skill-top">
+                <span class="skill-stars" aria-label="3 stars"><i>★</i><i>★</i><i>★</i></span>
+                <span class="skill-pct" data-target="80">0%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-fill" style="--w:80%"></div></div>
+              <div class="skill-name">Adobe Illustrator</div>
+            </div>
+          </div>
+
+          <div class="skill-item" data-percent="40">
+            <div class="skill-icon icon-ps">Ps</div>
+            <div class="skill-info">
+              <div class="skill-top">
+                <span class="skill-stars" aria-label="1 star"><i>★</i></span>
+                <span class="skill-pct" data-target="40">0%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-fill" style="--w:40%"></div></div>
+              <div class="skill-name">Adobe Photoshop</div>
+            </div>
+          </div>
+
+          <div class="skill-item" data-percent="60">
+            <div class="skill-icon icon-blender">
+              <svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true">
+                <circle cx="23" cy="23" r="10" fill="none" stroke="#E09145" stroke-width="4.5"/>
+                <circle cx="23" cy="23" r="4.5" fill="#2A5E8C"/>
+                <path d="M16 14 L25 9 M9 20 L21 15" stroke="#E09145" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="skill-info">
+              <div class="skill-top">
+                <span class="skill-stars" aria-label="2 stars"><i>★</i><i>★</i></span>
+                <span class="skill-pct" data-target="60">0%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-fill" style="--w:60%"></div></div>
+              <div class="skill-name">Blender</div>
+            </div>
+          </div>
+
+          <div class="skill-item" data-percent="30">
+            <div class="skill-icon icon-lr">Lr</div>
+            <div class="skill-info">
+              <div class="skill-top">
+                <span class="skill-stars" aria-label="1 star"><i>★</i></span>
+                <span class="skill-pct" data-target="30">0%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-fill" style="--w:30%"></div></div>
+              <div class="skill-name">Adobe Lightroom</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right warm orange grid bio + stickers + portrait -->
+      <div class="bio-panel orange-graph-bg">
+        <div class="bio-content reveal-up">
+          <div class="hi-heading">
+            <span class="hi-text">Hi!!</span>
+            <span class="cute-star-sticker" aria-hidden="true">★</span>
+          </div>
+
+          <div class="bio-card">
+            <p data-i18n="bio_p1">
+              Mình là <strong>Đỗ Phú Khải</strong>, một Graphic Designer đam mê tạo dựng hệ thống nhận diện thương hiệu ấn tượng và giải pháp thị giác sáng tạo. Thế mạnh của mình nằm ở <em>Branding &amp; Identity Design</em>, <em>Packaging Design</em>, <em>Graphic Layout</em> và <em>Visual Communication</em>.
+            </p>
+            <p data-i18n="bio_p2">
+              Mình luôn khao khát khám phá ý tưởng mới, sẵn sàng hợp tác hiệu quả cùng đội ngũ, học hỏi không ngừng và trau dồi kỹ năng để mang đến những sản phẩm thiết kế chất lượng cao và giàu sức lan tỏa.
+            </p>
+          </div>
+
+          <!-- Interactive Personality Stickers -->
+          <div class="sticker-cloud" aria-label="Personality traits">
+            <button class="trait-sticker s-introvert" type="button" data-note="Hướng nội nhưng đầy ý tưởng!">INTROVERT</button>
+            <button class="trait-sticker s-optimistic" type="button" data-note="Luôn nhìn thấy màu sắc tích cực ☀">OPTIMISTIC</button>
+            <button class="trait-sticker s-curious" type="button" data-note="Tò mò mọi xu hướng thiết kế mới">CURIOUS</button>
+            <button class="trait-sticker s-chill" type="button" data-note="Chill đúng lúc, deadline đúng giờ ☕">CHILLSTYLE</button>
+            <button class="trait-sticker s-hilarious" type="button" data-note="Teamwork vui vẻ là chân ái 😄">HILARIOUS</button>
+          </div>
+
+          <!-- Timeline Card (Education, Experience, Achievement) -->
+          <div class="timeline-card reveal-up">
+            <div class="tl-row">
+              <div class="tl-label">
+                <strong data-i18n="tl_edu">Education</strong>
+                <span>2023 – 2026</span>
+              </div>
+              <div class="tl-detail">
+                <div class="tl-title">VIETNAM–KOREA UNIVERSITY OF INFORMATION &amp; COMMUNICATION TECHNOLOGY (VKU)</div>
+                <div class="tl-sub" data-i18n="tl_edu_sub">Chuyên ngành Digital Art (Nghệ thuật số)</div>
+              </div>
+            </div>
+
+            <div class="tl-row">
+              <div class="tl-label">
+                <strong data-i18n="tl_exp">Experience</strong>
+                <span>2025 – Now</span>
+              </div>
+              <div class="tl-detail">
+                <div class="tl-title">Dana Elite</div>
+                <div class="tl-sub" data-i18n="tl_exp_sub">Graphics Design Intern &amp; Freelance Design</div>
+              </div>
+            </div>
+
+            <div class="tl-row">
+              <div class="tl-label">
+                <strong data-i18n="tl_ach">Achievement</strong>
+                <span>2023 – Now</span>
+              </div>
+              <div class="tl-detail">
+                <div class="tl-title">Honorable Mention – Best Web Design 2023</div>
+                <div class="tl-sub" data-i18n="tl_ach_sub">Ra mắt &amp; phân phối thành công thiết kế bao bì thương mại cho DANA ELITE</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated Real Portrait Sticker -->
+        <div class="portrait-wrap reveal-right">
+          <div class="portrait-float">
+            <img src="assets/portrait-khai.png" alt="Đỗ Phú Khải Portrait" class="portrait-img" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TABLE OF CONTENT / PROJECTS SHOWCASE -->
+  <section id="projects" class="projects-section graph-bg">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="section-eyebrow" data-i18n="toc_eyebrow">Mục lục dự án</span>
+        <h2 class="toc-title">
+          <span class="toc-outline">TABLE OF</span>
+          <span class="toc-solid">CONTENT</span>
+        </h2>
+        <p class="section-lead" data-i18n="toc_lead">
+          Chọn một dự án để khám phá câu chuyện thiết kế tương tác, bản phác thảo, truyện tranh mini &amp; chuyển động lớp.
+        </p>
+      </div>
+
+      <!-- Interactive Filter / TOC Pills -->
+      <div class="toc-pills reveal-up" role="tablist" aria-label="Filter projects">
+        <button class="toc-pill active" data-filter="all" type="button" data-i18n="filter_all">Tất cả (07)</button>
+        <button class="toc-pill" data-filter="logo" type="button">01 · Logo</button>
+        <button class="toc-pill" data-filter="packaging" type="button">Packaging (02)</button>
+        <button class="toc-pill" data-filter="branding" type="button">03 · Brand Identity</button>
+        <button class="toc-pill" data-filter="infographic" type="button">04 · Infographic</button>
+        <button class="toc-pill" data-filter="3d" type="button">05 · 3D Blender</button>
+        <button class="toc-pill" data-filter="illustration" type="button">07 · Calendar</button>
+      </div>
+
+      <div class="project-list">
+        <!-- PROJECT 01: ODYSEEIA -->
+        <article class="project-card project-odyseeia tilt-card reveal-up" data-category="logo" data-project="odyseeia">
+          <div class="project-visual">
+            <div class="visual-kenburns">
+              <img src="assets/odyseeia-banner.jpg" alt="ODYSEEIA Adventure Brand Banner" />
+            </div>
+            <div class="project-floating-thumb">
+              <img src="assets/odyseeia-suitcase.jpg" alt="ODYSEEIA Suitcase Mockup" />
+            </div>
+            <span class="project-tag tag-orange">LOGO · ADVENTURE</span>
+          </div>
+
+          <div class="project-body">
+            <div class="project-num">01</div>
+            <div class="project-info">
+              <h3 class="project-name">ODYSEEIA</h3>
+              <p class="project-subtitle" data-i18n="p1_sub">Logo thương hiệu du lịch thám hiểm — explore the unknown</p>
+              <p class="project-desc" data-i18n="p1_desc">
+                Ngôn ngữ hình học sắc nét từ các đỉnh núi trùng điệp, khéo léo tận dụng không gian âm để gợi hình chiếc lều cắm trại — đồng hành cùng những tâm hồn tự do chinh phục đỉnh cao mới.
+              </p>
+              <div class="project-meta">
+                <span><strong>Role:</strong> Individual Project</span>
+                <span><strong>Font:</strong> Be Vietnam Pro</span>
+                <span class="swatch-row">
+                  <i style="background:#E56A3D" title="#E56A3D"></i>
+                  <i style="background:#1A1A1A" title="#1A1A1A"></i>
+                  <i style="background:#FFFFFF; border:1px solid #ddd" title="#FFFFFF"></i>
+                </span>
+              </div>
+              <button class="btn btn-project btn-orange open-case-btn" type="button" data-project="odyseeia">
+                <span data-i18n="btn_explore">Khám phá case study</span>
+                <span class="arrow">→</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 02: TỪ TỪ TIẾN / DANA ELITE -->
+        <article class="project-card project-dana tilt-card reveal-up" data-category="packaging" data-project="dana">
+          <div class="project-visual dana-visual">
+            <div class="visual-kenburns slow-pan">
+              <img src="assets/dana-in-produce.jpg" alt="Từ Từ Tiến - Dana Elite Agarwood Incense in production" />
+            </div>
+            <div class="project-floating-thumb comic-float">
+              <img src="assets/dana-social.jpg" alt="Chú cá lú quá social post" />
+            </div>
+            <span class="project-tag tag-blue">PACKAGING · COMMERCIAL</span>
+          </div>
+
+          <div class="project-body">
+            <div class="project-num num-blue">02</div>
+            <div class="project-info">
+              <div class="project-brand-mini">
+                <img src="assets/dana-logo.png" alt="Dana Elite logo" />
+              </div>
+              <h3 class="project-name name-blue">Từ Từ Tiến — Steady Forward</h3>
+              <p class="project-subtitle" data-i18n="p2_sub">Thiết kế bao bì nhang trầm thư giãn — DANA ELITE</p>
+              <p class="project-desc" data-i18n="p2_desc">
+                “Trầm hương cần thời gian để thành trầm. Chúng ta cũng cần thời gian để thành mình.” Bao bì kết hợp minh họa chú cá đáng yêu, truyện tranh mini 6 khung &amp; sản phẩm đã thương mại hóa thực tế.
+              </p>
+              <div class="project-meta">
+                <span><strong>Client:</strong> Dana Elite</span>
+                <span><strong>Output:</strong> Dieline · Comic · Produce</span>
+                <span class="swatch-row">
+                  <i style="background:#185aa6" title="#185aa6"></i>
+                  <i style="background:#FFFFFF; border:1px solid #ddd" title="#FFFFFF"></i>
+                </span>
+              </div>
+              <button class="btn btn-project btn-blue open-case-btn" type="button" data-project="dana">
+                <span data-i18n="btn_explore_dana">Xem bao bì &amp; comic động</span>
+                <span class="arrow">→</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 03: PEAKQUEST -->
+        <article class="project-card project-peakquest tilt-card reveal-up" data-category="branding" data-project="peakquest">
+          <div class="project-visual">
+            <div class="visual-kenburns">
+              <img src="assets/peakquest-hero.jpg" alt="PEAKQUEST Brand Identity" />
+            </div>
+            <div class="project-floating-thumb">
+              <img src="assets/peakquest-poster.jpg" alt="PEAKQUEST Hike and Connect Poster" />
+            </div>
+            <span class="project-tag tag-green">BRAND IDENTITY · TEAM</span>
+          </div>
+
+          <div class="project-body">
+            <div class="project-num num-green">03</div>
+            <div class="project-info">
+              <h3 class="project-name name-green">PEAKQUEST</h3>
+              <p class="project-subtitle" data-i18n="p3_sub">Hệ thống nhận diện thương hiệu trekking &amp; khám phá thiên nhiên</p>
+              <p class="project-desc" data-i18n="p3_desc">
+                Typography biểu cảm kết hợp đường viền rừng núi nhiều lớp và chữ T cách điệu biển chỉ đường màu cam — truyền tải tinh thần định hướng, bền bỉ và khám phá.
+              </p>
+              <div class="project-meta">
+                <span><strong>Role:</strong> Team Project · Design Core</span>
+                <span><strong>Kit:</strong> Poster · Brochure · Merch</span>
+                <span class="swatch-row">
+                  <i style="background:#f4ebde; border:1px solid #ccc" title="#f4ebde"></i>
+                  <i style="background:#0e362c" title="#0e362c"></i>
+                  <i style="background:#367f6e" title="#367f6e"></i>
+                  <i style="background:#58a591" title="#58a591"></i>
+                  <i style="background:#E88130" title="#E88130"></i>
+                </span>
+              </div>
+              <button class="btn btn-project btn-green open-case-btn" type="button" data-project="peakquest">
+                <span data-i18n="btn_explore">Khám phá case study</span>
+                <span class="arrow">→</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 04: DANA ELITE — BẢO TÀNG ĐÀ NẴNG INFOGRAPHIC -->
+        <article class="project-card project-agar tilt-card reveal-up" data-category="infographic" data-project="museum">
+          <div class="project-visual agar-visual">
+            <div class="visual-kenburns slow-pan">
+              <img src="assets/museum-overview.jpg" alt="Gian hàng trưng bày trầm hương Dana Elite tại Bảo tàng Đà Nẵng" />
+            </div>
+            <div class="project-floating-thumb panel-float">
+              <img src="assets/museum-panel-land.jpg" alt="Infographic Miền Đất Sinh Trầm — Land of Agarwood" />
+            </div>
+            <span class="project-tag tag-agar">INFOGRAPHIC · EXHIBITION</span>
+          </div>
+
+          <div class="project-body">
+            <div class="project-num num-agar">04</div>
+            <div class="project-info">
+              <div class="project-brand-mini agar-brand-mini">
+                <img src="assets/dana-logo.png" alt="Dana Elite logo" />
+              </div>
+              <h3 class="project-name name-agar">Trầm Hương — Bảo Tàng Đà Nẵng</h3>
+              <p class="project-subtitle" data-i18n="p4_sub">Hệ thống infographic triển lãm trầm hương cho gian hàng DANA ELITE</p>
+              <p class="project-desc" data-i18n="p4_desc">
+                Bộ 6 pano song ngữ Việt – Anh kể hành trình trầm hương từ <em>Miền Đất Sinh Trầm</em>, <em>Vẻ Đẹp Thời Gian</em> đến tâm linh, y học, mỹ nghệ &amp; thưởng hương — kết hợp gương check-in tương tác giữa không gian ánh đèn ấm áp tại Bảo tàng Đà Nẵng.
+              </p>
+              <div class="project-meta">
+                <span><strong>Client:</strong> Dana Elite · Bảo tàng Đà Nẵng</span>
+                <span><strong>Output:</strong> 6 Panels · Mirror Stand</span>
+                <span class="swatch-row">
+                  <i style="background:#F5F0E9; border:1px solid #d5cabd" title="#F5F0E9"></i>
+                  <i style="background:#4F2816" title="#4F2816"></i>
+                  <i style="background:#774C2F" title="#774C2F"></i>
+                  <i style="background:#A07A55" title="#A07A55"></i>
+                  <i style="background:#E29B47" title="#E29B47"></i>
+                </span>
+              </div>
+              <button class="btn btn-project btn-agar open-case-btn" type="button" data-project="museum">
+                <span data-i18n="btn_explore_museum">Tham quan triển lãm &amp; 6 pano</span>
+                <span class="arrow">→</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 05: ISOMETRIC KITCHEN (BLENDER 3D) -->
+        <article class="project-card project-iso tilt-card reveal-up" data-category="3d" data-project="iso">
+          <div class="project-visual iso-visual">
+            <div class="visual-kenburns">
+              <img src="assets/iso-kitchen-iso.jpg" alt="Isometric Kitchen 3D diorama rendered in Blender" />
+            </div>
+            <div class="project-floating-thumb iso-float">
+              <img src="assets/iso-kitchen-closeup.jpg" alt="Isometric Kitchen close-up lighting detail" />
+            </div>
+            <span class="project-tag tag-iso">3D MODELING · BLENDER</span>
+          </div>
+
+          <div class="project-body">
+            <div class="project-num num-iso">05</div>
+            <div class="project-info">
+              <div class="iso-blender-badge" aria-hidden="true">
+                <svg viewBox="0 0 40 40" width="24" height="24">
+                  <circle cx="23" cy="23" r="10" fill="none" stroke="#E87D0D" stroke-width="4.5"/>
+                  <circle cx="23" cy="23" r="4.5" fill="#2A5E8C"/>
+                  <path d="M16 14 L25 9 M9 20 L21 15" stroke="#E87D0D" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+                <span>BLENDER 3D</span>
+              </div>
+              <h3 class="project-name name-iso">Isometric Kitchen</h3>
+              <p class="project-subtitle" data-i18n="p5_sub">Thiết kế &amp; dựng hình không gian bếp 3D isometric bằng Blender</p>
+              <p class="project-desc" data-i18n="p5_desc">
+                Mô hình tiểu cảnh căn bếp ấm cúng theo góc nhìn isometric 3/4 với vật liệu gỗ óc chó, kính mờ hắt nắng chiều, thép xước và hàng chục đạo cụ nhỏ giàu sức kể chuyện — xuất bản đủ file <code>.blend</code>, <code>.fbx</code> &amp; 3 góc render 1920².
+              </p>
+              <div class="project-meta">
+                <span><strong>Role:</strong> Individual 3D Project</span>
+                <span><strong>Output:</strong> .blend · .fbx · 3 Renders</span>
+                <span class="swatch-row">
+                  <i style="background:#141312" title="#141312"></i>
+                  <i style="background:#8E5733" title="#8E5733"></i>
+                  <i style="background:#BF9775" title="#BF9775"></i>
+                  <i style="background:#9E9994" title="#9E9994"></i>
+                  <i style="background:#E87D0D" title="#E87D0D"></i>
+                </span>
+              </div>
+              <button class="btn btn-project btn-iso open-case-btn" type="button" data-project="iso">
+                <span data-i18n="btn_explore_iso">Khám phá phòng bếp 3D</span>
+                <span class="arrow">→</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 06: PAWPAL CAT FOOD PACKAGING -->
+        <article class="project-card project-pawpal tilt-card reveal-up" data-category="packaging" data-project="pawpal">
+          <div class="project-visual pawpal-visual">
+            <div class="visual-kenburns slow-pan">
+              <img src="assets/pawpal-kibble-mock.jpg" alt="PAWPAL 3-flavor dry cat food packaging boxes" />
+            </div>
+            <div class="project-floating-thumb pawpal-float">
+              <img src="assets/pawpal-poster-pate.jpg" alt="PAWPAL Mỗi lon Pate một niềm vui poster" />
+            </div>
+            <span class="project-tag tag-pawpal">PACKAGING · PET FOOD</span>
+          </div>
+
+          <div class="project-body">
+            <div class="project-num num-pawpal">06</div>
+            <div class="project-info">
+              <div class="pawpal-badge" aria-hidden="true">
+                <svg viewBox="0 0 32 32" width="18" height="18" fill="currentColor">
+                  <ellipse cx="9" cy="12" rx="3" ry="3.8" transform="rotate(-18 9 12)"/>
+                  <ellipse cx="14.2" cy="7.5" rx="2.7" ry="3.5" transform="rotate(-6 14.2 7.5)"/>
+                  <ellipse cx="20.2" cy="7.8" rx="2.7" ry="3.5" transform="rotate(8 20.2 7.8)"/>
+                  <ellipse cx="24.5" cy="12.6" rx="2.9" ry="3.7" transform="rotate(20 24.5 12.6)"/>
+                  <path d="M16.2 14.2c-4.6 0-8.2 3.8-8.2 7.4 0 2.6 2 4.1 4.4 4.1 1.5 0 2.7-.7 3.8-.7s2.3.7 3.8.7c2.4 0 4.4-1.5 4.4-4.1 0-3.6-3.6-7.4-8.2-7.4z"/>
+                </svg>
+                <span>CAT FOOD · 3-TIER SYSTEM</span>
+              </div>
+              <h3 class="project-name name-pawpal">PAWPAL</h3>
+              <p class="project-subtitle" data-i18n="p6_sub">Hệ thống bao bì thức ăn cho mèo 3 cấp — Hạt, Pate &amp; Thùng vận chuyển</p>
+              <p class="project-desc" data-i18n="p6_desc">
+                Thiết kế bao bì vui tươi xoay quanh 4 nhân vật mèo lấp ló theo từng vị (<em>Thịt Bò, Cá Hồi, Cá Ngừ, Thịt Gà</em>), phân biệt màu sắc rực rỡ từ lon pate 150g, hộp hạt 350g, hộp combo 4 lon đến thùng carton <em>“hi, paw pal!”</em> và bộ poster quảng bá.
+              </p>
+              <div class="project-meta">
+                <span><strong>Type:</strong> Packaging System (3 Tiers)</span>
+                <span><strong>Flavors:</strong> 4 Pate · 3 Kibble</span>
+                <span class="swatch-row">
+                  <i style="background:#EF4C79" title="#EF4C79"></i>
+                  <i style="background:#FFB3CD" title="#FFB3CD"></i>
+                  <i style="background:#6FD9C7" title="#6FD9C7"></i>
+                  <i style="background:#1489F2" title="#1489F2"></i>
+                  <i style="background:#FFDA3E" title="#FFDA3E"></i>
+                </span>
+              </div>
+              <button class="btn btn-project btn-pawpal open-case-btn" type="button" data-project="pawpal">
+                <span data-i18n="btn_explore_pawpal">Khám phá 4 vị &amp; bao bì 3 cấp</span>
+                <span class="arrow">→</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 07: LỊCH TẾT BÍNH NGỌ 2026 -->
+        <article class="project-card project-tet tilt-card reveal-up" data-category="illustration" data-project="tet">
+          <div class="project-visual tet-visual">
+            <div class="visual-kenburns">
+              <img src="assets/tet-mock-desk.jpg" alt="Bộ lịch để bàn Tết Bính Ngọ 2026 — 12 đặc trưng Tết Việt" />
+            </div>
+            <div class="project-floating-thumb tet-float">
+              <img src="assets/tet-cover-wall.jpg" alt="Bìa lịch treo tường Bính Ngọ 2026" />
+            </div>
+            <span class="project-tag tag-tet">CALENDAR · ILLUSTRATION</span>
+          </div>
+
+          <div class="project-body">
+            <div class="project-num num-tet">07</div>
+            <div class="project-info">
+              <div class="tet-badge" aria-hidden="true">✦ BÍNH NGỌ 2026 · 12 THÁNG &amp; 6 LÌ XÌ</div>
+              <h3 class="project-name name-tet">12 Đặc Trưng Tết Việt — 2026</h3>
+              <p class="project-subtitle" data-i18n="p7_sub">Thiết kế lịch để bàn, lịch treo tường &amp; bộ bao lì xì Tết Bính Ngọ</p>
+              <p class="project-desc" data-i18n="p7_desc">
+                12 trang lịch minh họa 12 biểu tượng văn hóa Tết cổ truyền Việt Nam — từ <em>Múa Lân, Bính Ngọ, Bánh Chưng, Hoa Đào</em> đến <em>Rồng, Thần Tài, Ngũ Quả, Cá Chép</em> — phối nhịp xen kẽ đỏ son &amp; xanh cobalt cùng họa tiết mây cổ và bộ 6 bao lì xì đồng bộ.
+              </p>
+              <div class="project-meta">
+                <span><strong>Role:</strong> Đồ án CS4 · Individual</span>
+                <span><strong>Output:</strong> Desk · Wall · 6 Lì Xì</span>
+                <span class="swatch-row">
+                  <i style="background:#ED1651" title="#ED1651"></i>
+                  <i style="background:#034DA2" title="#034DA2"></i>
+                  <i style="background:#FFEEC2; border:1px solid #d9c89d" title="#FFEEC2"></i>
+                  <i style="background:#B81749" title="#B81749"></i>
+                  <i style="background:#192FA7" title="#192FA7"></i>
+                </span>
+              </div>
+              <button class="btn btn-project btn-tet open-case-btn" type="button" data-project="tet">
+                <span data-i18n="btn_explore_tet">Lật 12 tháng &amp; bộ Lì Xì</span>
+                <span class="arrow">→</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVING MOTION GALLERY STRIP -->
+  <section id="gallery" class="gallery-section">
+    <div class="container">
+      <div class="gallery-head reveal-up">
+        <div>
+          <span class="section-eyebrow light" data-i18n="gal_eyebrow">Chuyển động tác phẩm</span>
+          <h2 class="gallery-title" data-i18n="gal_title">Thư viện ảnh động</h2>
+        </div>
+        <p class="gallery-note" data-i18n="gal_note">Rê chuột để tạm dừng · Nhấn ảnh để phóng to</p>
+      </div>
+    </div>
+
+    <!-- Dual opposite-direction animated marquee rows -->
+    <div class="filmstrip-wrap">
+      <div class="filmstrip-row row-left" aria-label="Artwork showcase row 1">
+        <div class="filmstrip-track">
+          <button class="film-frame lightbox-trigger" data-src="assets/odyseeia-banner.jpg" data-caption="ODYSEEIA — Adventure Logo Hero Banner"><img src="assets/odyseeia-banner.jpg" alt="ODYSEEIA Banner" /></button>
+          <button class="film-frame lightbox-trigger" data-src="assets/dana-dieline.jpg" data-caption="Từ Từ Tiến — Full Packaging Dieline (#185aa6)"><img src="assets/dana-dieline.jpg" alt="Dana Dieline" /></button>
+          <button class="film-frame lightbox-trigger" data-src="assets/peakquest-poster.jpg" data-caption="PEAKQUEST — Hike and Connect Poster"><img src="assets/peakquest-poster.jpg" alt="PeakQuest Poster" /></button>
+          <button class="film-frame lightbox-trigger" data-src="assets/odyseeia-suitcase.jpg" data-caption="ODYSEEIA — Branded Suitcase Mockup"><img src="assets/odyseeia-suitcase.jpg" alt="ODYSEEIA Suitcase" /></button>
+          <button class="film-frame lightbox-trigger" data-src="assets/dana-in-produce.jpg" data-caption="Từ Từ Tiến — Commercial Production Photo"><img src="assets/dana-in-produce.jpg" alt="Dana In Produce" /></button>
+          <button class="film-frame lightbox-trigger" data-src="assets/peakquest-hero.jpg" data-caption="PEAKQUEST — Brand Identity Key Visual"><img src="assets/peakquest-hero.jpg" alt="PeakQuest Key Visual" /></button>
+          <button class="film-frame lightbox-trigger" data-src="assets/museum-overview.jpg" data-caption="Dana Elite × Bảo tàng Đà Nẵng — Không gian triển lãm 6 pano trầm hương"><img src="assets/museum-overview.jpg" alt="Dana Elite Museum Overview" /></button>
+          <button class="film-frame lightbox-trigger" data-src="assets/museum-visitors-1.jpg" data-caption="Dana Elite × Bảo tàng Đà Nẵng — Khách tham quan Vẻ Đẹp Thời Gian &amp; Miền Đất Sinh Trầm"><img src="assets/museum-visitors-1.jpg" alt="Museum Visitors Reading Panels" /></button>
+          <button class="film-frame lightbox-trigger" data-src="assets/iso-kitchen-iso.jpg" data-caption="Isometric Kitchen (Blender 3D) — Full 3/4 Isometric Diorama Render"><img src="assets/iso-kitchen-iso.jpg" alt="Isometric Kitchen 3D Render" /></button>
+          <button class="film-frame lightbox-trigger" data-src="assets/pawpal-kibble-mock.jpg" data-caption="PAWPAL — Hộp hạt cho mèo 350g (Thịt Bò · Cá Hồi · Cá Ngừ)"><img src="assets/pawpal-kibble-mock.jpg" alt="PAWPAL Kibble Boxes" /></button>
+          <button class="film-frame lightbox-trigger" data-src="assets/tet-mock-desk.jpg" data-caption="Bính Ngọ 2026 — Bộ lịch để bàn 12 đặc trưng Tết Việt"><img src="assets/tet-mock-desk.jpg" alt="Tet 2026 Desk Calendar" /></button>
+          <!-- Duplicate for seamless loop -->
+          <button class="film-frame lightbox-trigger" data-src="assets/odyseeia-banner.jpg" data-caption="ODYSEEIA — Adventure Logo Hero Banner"><img src="assets/odyseeia-banner.jpg" alt="ODYSEEIA Banner" /></button>
+          <button class="film-frame lightbox-trigger" data-src="assets/dana-dieline.jpg" data-caption="Từ Từ Tiến — Full Packaging Dieline (#185aa6)"><img src="assets/dana-dieline.jpg" alt="Dana Dieline" /></button>
+          <button class="film-frame lightbox-trigger" data-src="assets/peakquest-poster.jpg" data-caption="PEAKQUEST — Hike and Connect Poster"><img src="assets/peakquest-poster.jpg" alt="PeakQuest Poster" /></button>
+          <button class="film-frame lightbox-trigger" data-src="assets/odyseeia-suitcase.jpg" data-caption="ODYSEEIA — Branded Suitcase Mockup"><img src="assets/odyseeia-suitcase.jpg" alt="ODYSEEIA Suitcase" /></button>
+          <button class="film-frame lightbox-trigger" data-src="assets/dana-in-produce.jpg" data-caption="Từ Từ Tiến — Commercial Production Photo"><img src="assets/dana-in-produce.jpg" alt="Dana In Produce" /></button>
+          <button class="film-frame lightbox-trigger" data-src="assets/peakquest-hero.jpg" data-caption="PEAKQUEST — Brand Identity Key Visual"><img src="assets/peakquest-hero.jpg" alt="PeakQuest Key Visual" /></button>
+          <button class="film-frame lightbox-trigger" data-src="assets/museum-overview.jpg" data-caption="Dana Elite × Bảo tàng Đà Nẵng — Không gian triển lãm 6 pano trầm hương"><img src="assets/museum-overview.jpg" alt="Dana Elite Museum Overview" /></button>
+          <button class="film-frame lightbox-trigger" data-src="assets/museum-visitors-1.jpg" data-caption="Dana Elite × Bảo tàng Đà Nẵng — Khách tham quan Vẻ Đẹp Thời Gian &amp; Miền Đất Sinh Trầm"><img src="assets/museum-visitors-1.jpg" alt="Museum Visitors Reading Panels" /></button>
+          <button class="film-frame lightbox-trigger" data-src="assets/iso-kitchen-iso.jpg" data-caption="Isometric Kitchen (Blender 3D) — Full 3/4 Isometric Diorama Render"><img src="assets/iso-kitchen-iso.jpg" alt="Isometric Kitchen 3D Render" /></button>
+          <button class="film-frame lightbox-trigger" data-src="assets/pawpal-kibble-mock.jpg" data-caption="PAWPAL — Hộp hạt cho mèo 350g (Thịt Bò · Cá Hồi · Cá Ngừ)"><img src="assets/pawpal-kibble-mock.jpg" alt="PAWPAL Kibble Boxes" /></button>
+          <button class="film-frame lightbox-trigger" data-src="assets/tet-mock-desk.jpg" data-caption="Bính Ngọ 2026 — Bộ lịch để bàn 12 đặc trưng Tết Việt"><img src="assets/tet-mock-desk.jpg" alt="Tet 2026 Desk Calendar" /></button>
+        </div>
+      </div>
+
+      <div class="filmstrip-row row-right" aria-label="Artwork showcase row 2">
+        <div class="filmstrip-track">
+          <button class="film-frame lightbox-trigger" data-src="assets/dana-social.jpg" data-caption="Từ Từ Tiến — Social Teaser: Chú cá lú quá..."><img src="assets/dana-social.jpg" alt="Dana Social Post" /></button>
+          <button class="film-frame lightbox-trigger" data-src="assets/peakquest-brochure.jpg" data-caption="PEAKQUEST — Tri-fold Tour Brochure"><img src="assets/peakquest-brochure.jpg" alt="PeakQuest Brochure" /></button>
+          <button class="film-frame lightbox-trigger" data-src="assets/odyseeia-sketch.jpg" data-caption="ODYSEEIA — Hand-drawn Logo Concept Sketch"><img src="assets/odyseeia-sketch.jpg" alt="ODYSEEIA Sketch" /></button>
+          <button class="film-frame lightbox-trigger" data-src="assets/peakquest-cards.jpg" data-caption="PEAKQUEST — Business Cards Stationery"><img src="assets/peakquest-cards.jpg" alt="PeakQuest Business Cards" /></button>
+          <button class="film-frame lightbox-trigger" data-src="assets/dana-comic.jpg" data-caption="Từ Từ Tiến — 6-Panel Mini Comic"><img src="assets/dana-comic.jpg" alt="Dana Mini Comic" /></button>
+          <button class="film-frame lightbox-trigger" data-src="assets/odyseeia-mockups-right.jpg" data-caption="ODYSEEIA — Wristbands &amp; T-shirt Mockups"><img src="assets/odyseeia-mockups-right.jpg" alt="ODYSEEIA Wristbands" /></button>
+          <button class="film-frame lightbox-trigger" data-src="assets/museum-mirror-1.jpg" data-caption="Dana Elite × Bảo tàng Đà Nẵng — Gương check-in Soi mình Trong gương"><img src="assets/museum-mirror-1.jpg" alt="Soi mình Trong gương Mirror" /></button>
+          <button class="film-frame lightbox-trigger" data-src="assets/museum-visitors-3.jpg" data-caption="Dana Elite × Bảo tàng Đà Nẵng — Cụm pano Y Học Trị Liệu · Thủ Công Mỹ Nghệ · Nghệ Thuật Thưởng Hương"><img src="assets/museum-visitors-3.jpg" alt="Museum Heritage Panels" /></button>
+          <button class="film-frame lightbox-trigger" data-src="assets/iso-kitchen-closeup.jpg" data-caption="Isometric Kitchen (Blender 3D) — Eye-Level Lighting &amp; Material Close-up"><img src="assets/iso-kitchen-closeup.jpg" alt="Isometric Kitchen Close-up" /></button>
+          <button class="film-frame lightbox-trigger" data-src="assets/pawpal-posters-mock.jpg" data-caption="PAWPAL — Bộ Poster quảng bá thức ăn cho mèo"><img src="assets/pawpal-posters-mock.jpg" alt="PAWPAL Framed Posters" /></button>
+          <button class="film-frame lightbox-trigger" data-src="assets/tet-mock-wall-cover.jpg" data-caption="Bính Ngọ 2026 — Lịch treo tường Chúc Mừng Năm Mới"><img src="assets/tet-mock-wall-cover.jpg" alt="Tet 2026 Wall Calendar Cover" /></button>
+          <!-- Duplicate for seamless loop -->
+          <button class="film-frame lightbox-trigger" data-src="assets/dana-social.jpg" data-caption="Từ Từ Tiến — Social Teaser: Chú cá lú quá..."><img src="assets/dana-social.jpg" alt="Dana Social Post" /></button>
+          <button class="film-frame lightbox-trigger" data-src="assets/peakquest-brochure.jpg" data-caption="PEAKQUEST — Tri-fold Tour Brochure"><img src="assets/peakquest-brochure.jpg" alt="PeakQuest Brochure" /></button>
+          <button class="film-frame lightbox-trigger" data-src="assets/odyseeia-sketch.jpg" data-caption="ODYSEEIA — Hand-drawn Logo Concept Sketch"><img src="assets/odyseeia-sketch.jpg" alt="ODYSEEIA Sketch" /></button>
+          <button class="film-frame lightbox-trigger" data-src="assets/peakquest-cards.jpg" data-caption="PEAKQUEST — Business Cards Stationery"><img src="assets/peakquest-cards.jpg" alt="PeakQuest Business Cards" /></button>
+          <button class="film-frame lightbox-trigger" data-src="assets/dana-comic.jpg" data-caption="Từ Từ Tiến — 6-Panel Mini Comic"><img src="assets/dana-comic.jpg" alt="Dana Mini Comic" /></button>
+          <button class="film-frame lightbox-trigger" data-src="assets/odyseeia-mockups-right.jpg" data-caption="ODYSEEIA — Wristbands &amp; T-shirt Mockups"><img src="assets/odyseeia-mockups-right.jpg" alt="ODYSEEIA Wristbands" /></button>
+          <button class="film-frame lightbox-trigger" data-src="assets/museum-mirror-1.jpg" data-caption="Dana Elite × Bảo tàng Đà Nẵng — Gương check-in Soi mình Trong gương"><img src="assets/museum-mirror-1.jpg" alt="Soi mình Trong gương Mirror" /></button>
+          <button class="film-frame lightbox-trigger" data-src="assets/museum-visitors-3.jpg" data-caption="Dana Elite × Bảo tàng Đà Nẵng — Cụm pano Y Học Trị Liệu · Thủ Công Mỹ Nghệ · Nghệ Thuật Thưởng Hương"><img src="assets/museum-visitors-3.jpg" alt="Museum Heritage Panels" /></button>
+          <button class="film-frame lightbox-trigger" data-src="assets/iso-kitchen-closeup.jpg" data-caption="Isometric Kitchen (Blender 3D) — Eye-Level Lighting &amp; Material Close-up"><img src="assets/iso-kitchen-closeup.jpg" alt="Isometric Kitchen Close-up" /></button>
+          <button class="film-frame lightbox-trigger" data-src="assets/pawpal-posters-mock.jpg" data-caption="PAWPAL — Bộ Poster quảng bá thức ăn cho mèo"><img src="assets/pawpal-posters-mock.jpg" alt="PAWPAL Framed Posters" /></button>
+          <button class="film-frame lightbox-trigger" data-src="assets/tet-mock-wall-cover.jpg" data-caption="Bính Ngọ 2026 — Lịch treo tường Chúc Mừng Năm Mới"><img src="assets/tet-mock-wall-cover.jpg" alt="Tet 2026 Wall Calendar Cover" /></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / MUCH THANKS SECTION -->
+  <footer id="contact" class="contact-section graph-bg">
+    <div class="container contact-grid">
+      <div class="thanks-title-wrap reveal-left">
+        <span class="thanks-outline">Much</span>
+        <span class="thanks-solid">Thanks</span>
+        <p class="thanks-sub" data-i18n="contact_sub">
+          Sẵn sàng hợp tác cho dự án thương hiệu, bao bì hoặc thiết kế sáng tạo tiếp theo của bạn!
+        </p>
+      </div>
+
+      <div class="contact-mascot reveal-up">
+        <button class="mascot-btn contact-chibi-btn" id="contactMascot" type="button" aria-label="Wave goodbye">
+          <img src="assets/chibi-face.png" alt="Chibi Đỗ Phú Khải" class="mascot-img" />
+        </button>
+      </div>
+
+      <div class="contact-links reveal-right">
+        <button class="contact-pill copy-btn" type="button" data-copy="+0819009463">
+          <span class="cp-icon">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </span>
+          <span class="cp-text">+0819009463</span>
+          <span class="cp-copy" data-i18n="copy_label">Copy</span>
+        </button>
+
+        <button class="contact-pill copy-btn" type="button" data-copy="dpk67@gmail.com">
+          <span class="cp-icon">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </span>
+          <span class="cp-text">dpk67@gmail.com</span>
+          <span class="cp-copy" data-i18n="copy_label">Copy</span>
+        </button>
+
+        <button class="contact-pill copy-btn" type="button" data-copy="Skibidi.0">
+          <span class="cp-icon">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </span>
+          <span class="cp-text">Skibidi.0</span>
+          <span class="cp-copy" data-i18n="copy_label">Copy</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="footer-bottom container">
+      <span>© 2026 Đỗ Phú Khải · Crafted with motion &amp; paper-grid vibes</span>
+      <span class="footer-loc">Hội An · Đà Nẵng, Vietnam</span>
+    </div>
+  </footer>
+
+  <!-- Floating Back-to-Top Badge -->
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">
+    <img src="assets/badge-hoian.png" alt="Top" />
+    <span>↑</span>
+  </button>
+
+  <!-- CASE STUDY MODAL -->
+  <div class="modal-backdrop" id="caseModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-panel">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close case study">✕</button>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX VIEWER -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <button class="lb-close" id="lbClose" type="button" aria-label="Close image">✕</button>
+    <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Previous image">‹</button>
+    <figure class="lb-figure">
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCaption"></figcaption>
+    </figure>
+    <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Next image">›</button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
